@@ -266,6 +266,9 @@ function stopAll() {
   $('consent').classList.remove('hidden');
 }
 
+// Deep link for judges/reviewers: ?sim=1 opens the labelled Simulator directly.
+if (new URLSearchParams(location.search).get('sim') === '1') enter('sim');
+
 $('btn-camera').onclick = () => enter('camera');
 $('btn-simulator').onclick = () => enter('sim');
 $('btn-stop').onclick = stopAll;
