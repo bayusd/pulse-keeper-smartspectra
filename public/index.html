@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Keeper — a game your breathing plays</title>
+<meta name="description" content="Pulse Keeper is a hands-free game powered by the Presage SmartSpectra SDK: your breathing steers, your pulse sets the storm, a blink dashes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🌊 Pulse Keeper</h1>
+  <p class="tagline">Your breathing steers. Your pulse sets the storm. A blink dashes.</p>
+  <p class="sub">Built with the <strong>Presage SmartSpectra SDK</strong> — live pulse, breathing, HRV and expression signals from your camera.</p>
+</header>
+
+<!-- ============ CONSENT SCREEN (camera stays OFF until explicit consent) ============ -->
+<section id="consent" class="card">
+  <h2>Before we start — camera consent</h2>
+  <ul>
+    <li>🎥 Your camera turns on <strong>only</strong> after you press the button below. Nothing is captured before that.</li>
+    <li>🧠 Frames are processed <strong>in memory</strong> by the SmartSpectra SDK to measure pulse, breathing, HRV and facial expressions. <strong>No video is recorded, stored, or shared.</strong> Frames are discarded immediately after processing.</li>
+    <li>📡 SDK telemetry is <strong>disabled</strong> in this app. The SDK contacts Presage only to authenticate the developer API key — no frames and no measured values are sent for computation; all measurement happens on the server running this page's backend, in memory.</li>
+    <li>🛑 You can stop at any time with the big <strong>Stop camera</strong> button. Stopping releases the camera immediately.</li>
+    <li>ℹ️ Signals are for general wellness and play only — <strong>not a medical device</strong>, not for diagnosis or treatment.</li>
+  </ul>
+  <div class="row">
+    <button id="btn-camera" class="primary big">I consent — turn on my camera</button>
+    <button id="btn-simulator" class="big">No camera — try the Simulator</button>
+  </div>
+  <p class="note">Simulator mode uses clearly-labelled synthetic signals so anyone can try the game. The real experience uses your live Presage signals.</p>
+</section>
+
+<!-- ============ GAME SCREEN ============ -->
+<section id="game" class="card hidden">
+  <div class="layout">
+    <div class="stage">
+      <canvas id="canvas" width="720" height="440"></canvas>
+      <div id="mode-banner" class="banner hidden">SIMULATED SIGNAL — synthetic data, not from a camera</div>
+      <div class="row under">
+        <span id="score" class="pill">Score 0</span>
+        <span id="flow" class="pill">Flow ×1</span>
+        <span id="storm" class="pill">River: calm</span>
+        <span id="phase" class="pill">Calibrating…</span>
+      </div>
+      <div class="row under">
+        <button id="btn-access" class="toggle" aria-pressed="false">♿ Accessibility mode: OFF</button>
+        <button id="btn-restart">↻ Restart run</button>
+        <button id="btn-stop" class="danger">🛑 Stop camera</button>
+      </div>
+      <p class="howto" id="howto">
+        <strong>How to play:</strong> sit still, face + upper chest in frame, good light.
+        <strong>Breathe in</strong> to rise, <strong>breathe out</strong> to sink. Collect light orbs, dodge storm rocks.
+        Your <strong>pulse</strong> drives the current: stay near your resting pulse to keep the river calm and build Flow;
+        a rising pulse brings faster water and more rocks. <strong>Blink</strong> to dash through a rock.
+      </p>
+    </div>
+
+    <aside class="hud">
+      <video id="preview" autoplay muted playsinline></video>
+      <div id="validation" class="validation">Waiting for signal…</div>
+      <div class="metric"><span>❤️ Pulse</span><strong id="m-pulse">—</strong><div class="bar"><i id="c-pulse"></i></div></div>
+      <div class="metric"><span>🫁 Breathing</span><strong id="m-breath">—</strong><div class="bar"><i id="c-breath"></i></div></div>
+      <div class="metric"><span>📈 HRV (RMSSD)</span><strong id="m-hrv">—</strong></div>
+      <div class="metric"><span>😊 Expression</span><strong id="m-expr">—</strong></div>
+      <div class="metric"><span>👁️ Blink</span><strong id="m-blink">—</strong></div>
+      <canvas id="trace" width="300" height="70"></canvas>
+      <p class="trace-label">Breathing trace (live)</p>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <p>Pulse Keeper · Presage SmartSpectra SDK Challenge: Round Two · Signals are wellness/informational only — not a medical device.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
