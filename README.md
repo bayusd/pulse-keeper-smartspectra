@@ -12,6 +12,10 @@ Pulse Keeper is a hands-free river game powered by the [Presage SmartSpectra SDK
 
 > Signals are for general wellness and play only. Pulse Keeper is **not a medical device** and makes no diagnosis, treatment, or monitoring claims. SmartSpectra metrics are not FDA-cleared.
 
+![Pulse Keeper gameplay with live signal HUD](docs/screenshot-game.png)
+
+![Consent screen — camera stays off until explicit consent](docs/screenshot-consent.png)
+
 ## How it works
 
 ```
